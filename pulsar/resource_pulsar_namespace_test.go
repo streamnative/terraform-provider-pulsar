@@ -497,6 +497,52 @@ func TestNamespaceWithInvalidInactiveTopicDeleteMode(t *testing.T) {
 	})
 }
 
+// A namespace that is created in Pulsar but whose config step is then rejected
+// by the broker must stay in state, otherwise the next apply fails because the
+// namespace already exists.
+func TestNamespaceConfigFailureAfterCreateKeepsNamespaceInState(t *testing.T) {
+	resourceName := "pulsar_namespace.test"
+	cName := acctest.RandString(10)
+	tName := acctest.RandString(10)
+	nsName := acctest.RandString(10)
+
+	resource.Test(t, resource.TestCase{
+		PreCheck:          func() { testAccPreCheck(t) },
+		ProviderFactories: testAccProviderFactories,
+		CheckDestroy:      testPulsarNamespaceDestroy,
+		Steps: []resource.TestStep{
+			{
+				Config:      testPulsarNamespaceWithRejectedPersistence(testWebServiceURL, cName, tName, nsName),
+				ExpectError: regexp.MustCompile(`ERROR_CREATE_NAMESPACE_CONFIG`),
+			},
+			{
+				RefreshState: true,
+				// The failed resource is tainted, so the next plan replaces it.
+				ExpectNonEmptyPlan: true,
+				Check:              testPulsarNamespaceExists(resourceName),
+			},
+		},
+	})
+}
+
+// The ack quorum is larger than the write quorum, which the broker rejects
+// only after the namespace itself has been created.
+func testPulsarNamespaceWithRejectedPersistence(wsURL, cluster, tenant, ns string) string {
+	return testPulsarNamespaceBase(wsURL, cluster, tenant) + fmt.Sprintf(`
+resource "pulsar_namespace" "test" {
+  tenant    = pulsar_tenant.test_tenant.tenant
+  namespace = %q
+
+  persistence_policies {
+    bookkeeper_ensemble                 = 1
+    bookkeeper_write_quorum             = 1
+    bookkeeper_ack_quorum               = 2
+    managed_ledger_max_mark_delete_rate = 0.0
+  }
+}
+`, ns)
+}
+
 func TestNamespaceWithInvalidInactiveTopicDuration(t *testing.T) {
 	resourceName := "pulsar_namespace.test"
 	cName := acctest.RandString(10)
