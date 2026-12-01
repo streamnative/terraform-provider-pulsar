@@ -581,6 +581,11 @@ func resourcePulsarNamespaceCreate(ctx context.Context, d *schema.ResourceData, 
 		return diag.FromErr(fmt.Errorf("ERROR_CREATE_NAMESPACE: %w", createErr))
 	}
 
+	// The namespace now exists in Pulsar. Record its ID before applying the
+	// configuration, so that a failure below leaves the resource in state
+	// (tainted) instead of an orphaned namespace that blocks the next apply.
+	d.SetId(ns.String())
+
 	if err := resourcePulsarNamespaceUpdate(ctx, d, meta); err != nil {
 		return diag.FromErr(fmt.Errorf("ERROR_CREATE_NAMESPACE_CONFIG: %v", err))
 	}
