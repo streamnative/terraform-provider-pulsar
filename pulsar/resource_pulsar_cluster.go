@@ -186,14 +186,14 @@ func clusterDataToHash(v interface{}) int {
 	var buf bytes.Buffer
 	m := v.(map[string]interface{})
 
-	buf.WriteString(fmt.Sprintf("%s-", m["web_service_url"].(string)))
-	buf.WriteString(fmt.Sprintf("%s-", m["web_service_url_tls"].(string)))
-	buf.WriteString(fmt.Sprintf("%s-", m["broker_service_url"].(string)))
-	buf.WriteString(fmt.Sprintf("%s-", m["broker_service_url_tls"].(string)))
+	fmt.Fprintf(&buf, "%s-", m["web_service_url"].(string))
+	fmt.Fprintf(&buf, "%s-", m["web_service_url_tls"].(string))
+	fmt.Fprintf(&buf, "%s-", m["broker_service_url"].(string))
+	fmt.Fprintf(&buf, "%s-", m["broker_service_url_tls"].(string))
 	peerClusters := m["peer_clusters"].([]interface{})
 
 	for _, pc := range peerClusters {
-		buf.WriteString(fmt.Sprintf("%s-", pc.(string)))
+		fmt.Fprintf(&buf, "%s-", pc.(string))
 	}
 
 	return hashcode.String(buf.String())

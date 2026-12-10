@@ -1429,16 +1429,16 @@ func topicDispatchRateToHash(v interface{}) int {
 	var buf bytes.Buffer
 	m := v.(map[string]interface{})
 
-	buf.WriteString(fmt.Sprintf("%d-", m["msg_dispatch_rate"].(int)))
-	buf.WriteString(fmt.Sprintf("%d-", m["byte_dispatch_rate"].(int)))
-	buf.WriteString(fmt.Sprintf("%d-", m["dispatch_rate_period"].(int)))
+	fmt.Fprintf(&buf, "%d-", m["msg_dispatch_rate"].(int))
+	fmt.Fprintf(&buf, "%d-", m["byte_dispatch_rate"].(int))
+	fmt.Fprintf(&buf, "%d-", m["dispatch_rate_period"].(int))
 
 	relativeToPublishRate := m["relative_to_publish_rate"].(bool)
 	relativeToPublishRateInt := 0
 	if relativeToPublishRate {
 		relativeToPublishRateInt = 1
 	}
-	buf.WriteString(fmt.Sprintf("%d-", relativeToPublishRateInt))
+	fmt.Fprintf(&buf, "%d-", relativeToPublishRateInt)
 
 	return hashcode.String(buf.String())
 }
@@ -2088,8 +2088,8 @@ func delayedDeliveryPoliciesToHash(v interface{}) int {
 	var buf bytes.Buffer
 	m := v.(map[string]interface{})
 
-	buf.WriteString(fmt.Sprintf("%t-", m["enabled"].(bool)))
-	buf.WriteString(fmt.Sprintf("%d-", m["time"].(int)))
+	fmt.Fprintf(&buf, "%t-", m["enabled"].(bool))
+	fmt.Fprintf(&buf, "%d-", m["time"].(int))
 
 	return hashcode.String(buf.String())
 }
@@ -2098,9 +2098,9 @@ func inactiveTopicPoliciesToHash(v interface{}) int {
 	var buf bytes.Buffer
 	m := v.(map[string]interface{})
 
-	buf.WriteString(fmt.Sprintf("%t-", m["enable_delete_while_inactive"].(bool)))
-	buf.WriteString(fmt.Sprintf("%s-", m["max_inactive_duration"].(string)))
-	buf.WriteString(fmt.Sprintf("%s-", m["delete_mode"].(string)))
+	fmt.Fprintf(&buf, "%t-", m["enable_delete_while_inactive"].(bool))
+	fmt.Fprintf(&buf, "%s-", m["max_inactive_duration"].(string))
+	fmt.Fprintf(&buf, "%s-", m["delete_mode"].(string))
 
 	return hashcode.String(buf.String())
 }
