@@ -32,8 +32,8 @@ func permissionGrantToHash(v interface{}) int {
 	var buf bytes.Buffer
 	m := v.(map[string]interface{})
 
-	buf.WriteString(fmt.Sprintf("%s-", m["role"].(string)))
-	buf.WriteString(fmt.Sprintf("%s-", m["actions"].([]string)))
+	fmt.Fprintf(&buf, "%s-", m["role"].(string))
+	fmt.Fprintf(&buf, "%s-", m["actions"].([]string))
 
 	return hashcode.String(buf.String())
 }

@@ -1688,9 +1688,9 @@ func dispatchRateToHash(v interface{}) int {
 	var buf bytes.Buffer
 	m := v.(map[string]interface{})
 
-	buf.WriteString(fmt.Sprintf("%d-", m["dispatch_msg_throttling_rate"].(int)))
-	buf.WriteString(fmt.Sprintf("%d-", m["rate_period_seconds"].(int)))
-	buf.WriteString(fmt.Sprintf("%d-", m["dispatch_byte_throttling_rate"].(int)))
+	fmt.Fprintf(&buf, "%d-", m["dispatch_msg_throttling_rate"].(int))
+	fmt.Fprintf(&buf, "%d-", m["rate_period_seconds"].(int))
+	fmt.Fprintf(&buf, "%d-", m["dispatch_byte_throttling_rate"].(int))
 
 	return hashcode.String(buf.String())
 }
@@ -1699,8 +1699,8 @@ func retentionPoliciesToHash(v interface{}) int {
 	var buf bytes.Buffer
 	m := v.(map[string]interface{})
 
-	buf.WriteString(fmt.Sprintf("%s-", m["retention_minutes"].(string)))
-	buf.WriteString(fmt.Sprintf("%s-", m["retention_size_in_mb"].(string)))
+	fmt.Fprintf(&buf, "%s-", m["retention_minutes"].(string))
+	fmt.Fprintf(&buf, "%s-", m["retention_size_in_mb"].(string))
 
 	return hashcode.String(buf.String())
 }
@@ -1709,10 +1709,10 @@ func persistencePoliciesToHash(v interface{}) int {
 	var buf bytes.Buffer
 	m := v.(map[string]interface{})
 
-	buf.WriteString(fmt.Sprintf("%d-", m["bookkeeper_ensemble"].(int)))
-	buf.WriteString(fmt.Sprintf("%d-", m["bookkeeper_write_quorum"].(int)))
-	buf.WriteString(fmt.Sprintf("%d-", m["bookkeeper_ack_quorum"].(int)))
-	buf.WriteString(fmt.Sprintf("%f-", m["managed_ledger_max_mark_delete_rate"].(float64)))
+	fmt.Fprintf(&buf, "%d-", m["bookkeeper_ensemble"].(int))
+	fmt.Fprintf(&buf, "%d-", m["bookkeeper_write_quorum"].(int))
+	fmt.Fprintf(&buf, "%d-", m["bookkeeper_ack_quorum"].(int))
+	fmt.Fprintf(&buf, "%f-", m["managed_ledger_max_mark_delete_rate"].(float64))
 
 	return hashcode.String(buf.String())
 }
@@ -1721,10 +1721,10 @@ func topicAutoCreationPoliciesToHash(v interface{}) int {
 	var buf bytes.Buffer
 	m := v.(map[string]interface{})
 
-	buf.WriteString(fmt.Sprintf("%t-", m["enable"].(bool)))
-	buf.WriteString(fmt.Sprintf("%s-", m["type"].(string)))
+	fmt.Fprintf(&buf, "%t-", m["enable"].(bool))
+	fmt.Fprintf(&buf, "%s-", m["type"].(string))
 	if m["partitions"] != nil {
-		buf.WriteString(fmt.Sprintf("%d-", m["partitions"].(int)))
+		fmt.Fprintf(&buf, "%d-", m["partitions"].(int))
 	}
 
 	return hashcode.String(buf.String())

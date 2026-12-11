@@ -103,7 +103,7 @@ lint:
 
 tools:
 	go install github.com/bflad/tfproviderlint/cmd/tfproviderlint@v0.31.0
-	go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.4.0
+	go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
 
 test-compile:
 	@if [ "$(TEST)" = "./..." ]; then \
